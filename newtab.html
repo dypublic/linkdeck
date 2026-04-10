@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markoob - 书签管理器</title>
+  <link rel="stylesheet" href="css/newtab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="icons/icon48.svg" alt="Markoob Logo">
+        <span>Markoob</span>
+      </div>
+      <nav class="navigation" id="sidebar-nav">
+        <!-- 导航项将由JS动态生成 -->
+      </nav>
+      <div class="sidebar-footer">
+        <button id="add-folder-button" class="sidebar-button">
+          <span class="material-symbols-outlined">create_new_folder</span>新建文件夹
+        </button>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="main-header">
+        <div class="header-title">
+          <span class="material-symbols-outlined current-folder-icon">bookmark</span>
+          <div>
+            <h1 id="current-folder-name">书签栏</h1>
+            <p id="current-context-copy" class="current-context-copy">0 个书签</p>
+          </div>
+        </div>
+        <div class="search-sort-container">
+          <div class="search-bar">
+            <span class="material-symbols-outlined">search</span>
+            <input type="text" id="search-input" placeholder="搜索书签...">
+          </div>
+          <div class="sort-options">
+            <label for="sort-select">Sort:</label>
+            <select id="sort-select">
+              <option value="default">Default</option>
+              <option value="name_asc">Name (A-Z)</option>
+              <option value="name_desc">Name (Z-A)</option>
+              <option value="date_added_newest">Date Added (Newest)</option>
+              <option value="date_added_oldest">Date Added (Oldest)</option>
+            </select>
+          </div>
+        </div>
+      </header>
+      <section id="bookmarks-grid" class="bookmarks-grid">
+        <!-- 书签卡片将由JS动态生成 -->
+      </section>
+      <div id="no-bookmarks-message" class="no-bookmarks-message" style="display: none;">
+        <span class="material-symbols-outlined">sentiment_dissatisfied</span>
+        <p>这个文件夹是空的。</p>
+        <button id="add-bookmark-to-empty-folder">添加书签</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- 添加/编辑书签模态框 -->
+  <div id="bookmark-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">添加书签</h2>
+        <button class="close-modal-button">&times;</button>
+      </div>
+      <form id="bookmark-form">
+        <div class="form-group">
+          <label for="bookmark-title-input">标题:</label>
+          <input type="text" id="bookmark-title-input" required>
+        </div>
+        <div class="form-group">
+          <label for="bookmark-url-input">URL:</label>
+          <input type="url" id="bookmark-url-input" required>
+        </div>
+        <div class="form-group">
+          <label for="bookmark-folder-select">文件夹:</label>
+          <select id="bookmark-folder-select" required></select>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="cancel-button">取消</button>
+          <button type="submit" class="save-button">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 添加文件夹模态框 -->
+  <div id="folder-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="folder-modal-title">创建新文件夹</h2>
+        <button class="close-modal-button">&times;</button>
+      </div>
+      <form id="folder-form">
+        <div class="form-group">
+          <label for="folder-name-input">文件夹名称:</label>
+          <input type="text" id="folder-name-input" required>
+        </div>
+        <div class="form-group">
+          <label for="parent-folder-select">父文件夹:</label>
+          <select id="parent-folder-select"></select>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="cancel-button">取消</button>
+          <button type="submit" class="save-button">创建</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/newtab.js"></script>
+</body>
+</html>

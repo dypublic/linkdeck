@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "书签可视化新标签页",
+  "version": "1.0",
+  "description": "在新标签页中可视化展示和管理Chrome书签",
+  "icons": {
+    "16": "icons/icon16.svg",
+    "32": "icons/icon32.svg",
+    "48": "icons/icon48.svg",
+    "128": "icons/icon128.svg"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.svg",
+      "32": "icons/icon32.svg"
+    },
+    "default_title": "书签可视化"
+  },
+  "permissions": [
+    "bookmarks",
+    "storage",
+    "favicon"
+  ],
+  "background": {
+    "service_worker": "js/background.js"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  }
+}
