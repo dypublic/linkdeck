@@ -1,4 +1,4 @@
-# 书签可视化新标签页 Phase 1 稳定性治理 Spec
+# LinkDeck Phase 1 稳定性治理 Spec
 
 ## 1. 背景
 

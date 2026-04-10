@@ -48,7 +48,7 @@
 
 ```json
 {
-  "name": "bookmark-newtab-extension",
+  "name": "linkdeck",
   "private": true,
   "type": "module",
   "scripts": {
@@ -317,12 +317,12 @@ Expected: FAIL with `The requested module '../popup/popup.js' does not provide a
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>书签可视化</title>
+  <title>LinkDeck</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <div class="container">
-    <h1>书签可视化</h1>
+    <h1>LinkDeck</h1>
     <p>主要功能位于新标签页中。</p>
     <button id="openNewTab">打开新标签页</button>
   </div>
@@ -422,8 +422,8 @@ Expected: FAIL because the HTML still contains the unfinished buttons, the JS st
 
 ```html
 <div class="logo">
-  <img src="icons/icon48.svg" alt="Markoob Logo">
-  <span>Markoob</span>
+  <img src="icons/icon48.svg" alt="LinkDeck Logo">
+  <span>LinkDeck</span>
 </div>
 ```
 
@@ -448,7 +448,7 @@ favicon.onerror = () => {
 
 ```js
 chrome.runtime.onInstalled.addListener(() => {
-  console.log('Markoob extension installed/updated.');
+  console.log('LinkDeck extension installed/updated.');
 });
 
 self.addEventListener('fetch', (event) => {

@@ -1,5 +1,5 @@
 chrome.runtime.onInstalled.addListener(() => {
-  console.log('Markoob extension installed/updated.');
+  console.log('LinkDeck extension installed/updated.');
 });
 
 self.addEventListener('fetch', (event) => {

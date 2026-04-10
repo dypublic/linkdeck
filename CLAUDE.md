@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a Chrome extension called "书签可视化新标签页" (Bookmark Visualization New Tab) that replaces the default Chrome new tab page with a visual bookmark manager. It displays bookmarks in a card-based grid layout with favicons, titles, and URLs, and provides comprehensive bookmark management capabilities.
+This is a Chrome extension called "LinkDeck" that replaces the default Chrome new tab page with a visual bookmark manager. It displays bookmarks in a card-based grid layout with favicons, titles, and URLs, and provides comprehensive bookmark management capabilities.
 
 ## Architecture
 
